@@ -1,12 +1,27 @@
+
 import { useEffect, useId, useRef } from 'react';
 import { X } from 'lucide-react';
 
 const FOCUSABLE_SELECTOR =
   'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-function Modal({ open, onClose, title, description, children, footer, labelledBy }) {
+function Modal({
+  open,
+  onClose,
+  title,
+  description,
+  children,
+  footer,
+  labelledBy,
+}) {
   const dialogRef = useRef(null);
   const previouslyFocused = useRef(null);
+
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+  onCloseRef.current = onClose;
+  }, [onClose]);
+
   const generatedId = useId();
   const titleId = labelledBy || `${generatedId}-title`;
   const descriptionId = `${generatedId}-description`;
@@ -15,20 +30,25 @@ function Modal({ open, onClose, title, description, children, footer, labelledBy
     if (!open) return undefined;
 
     previouslyFocused.current = document.activeElement;
+
     const dialog = dialogRef.current;
+
     const firstFocusable = dialog?.querySelector(FOCUSABLE_SELECTOR);
     (firstFocusable || dialog)?.focus();
 
     function handleKeyDown(event) {
       if (event.key === 'Escape') {
         event.stopPropagation();
-        onClose();
+        onCloseRef.current();
         return;
       }
 
       if (event.key !== 'Tab') return;
 
-      const focusable = Array.from(dialog.querySelectorAll(FOCUSABLE_SELECTOR));
+      const focusable = Array.from(
+        dialog.querySelectorAll(FOCUSABLE_SELECTOR)
+      );
+
       if (focusable.length === 0) return;
 
       const first = focusable[0];
@@ -37,18 +57,23 @@ function Modal({ open, onClose, title, description, children, footer, labelledBy
       if (event.shiftKey && document.activeElement === first) {
         event.preventDefault();
         last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
+      } else if (
+        !event.shiftKey &&
+        document.activeElement === last
+      ) {
         event.preventDefault();
         first.focus();
       }
     }
 
     document.addEventListener('keydown', handleKeyDown, true);
+
     return () => {
       document.removeEventListener('keydown', handleKeyDown, true);
+
       previouslyFocused.current?.focus?.();
     };
-  }, [open, onClose]);
+  }, [open]);
 
   if (!open) return null;
 
@@ -56,7 +81,9 @@ function Modal({ open, onClose, title, description, children, footer, labelledBy
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-surface-ground/80 p-4"
       onMouseDown={(event) => {
-        if (event.target === event.currentTarget) onClose();
+        if (event.target === event.currentTarget) {
+          onClose();
+        }
       }}
     >
       <div
@@ -70,11 +97,18 @@ function Modal({ open, onClose, title, description, children, footer, labelledBy
       >
         <div className="flex items-start justify-between gap-4 border-b border-line-default px-5 py-4">
           <div>
-            <h2 id={titleId} className="font-display text-lg font-semibold text-text-high">
+            <h2
+              id={titleId}
+              className="font-display text-lg font-semibold text-text-high"
+            >
               {title}
             </h2>
+
             {description && (
-              <p id={descriptionId} className="mt-1 text-sm leading-5 text-text-muted">
+              <p
+                id={descriptionId}
+                className="mt-1 text-sm leading-5 text-text-muted"
+              >
                 {description}
               </p>
             )}
@@ -90,7 +124,9 @@ function Modal({ open, onClose, title, description, children, footer, labelledBy
           </button>
         </div>
 
-        <div className="px-5 py-4">{children}</div>
+        <div className="px-5 py-4">
+          {children}
+        </div>
 
         {footer && (
           <div className="flex flex-wrap justify-end gap-3 border-t border-line-default px-5 py-4">

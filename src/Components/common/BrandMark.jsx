@@ -1,7 +1,4 @@
-/**
- * Product wordmark used in public/auth screens.
- * "Gym OS" is a provisional product name until branding is confirmed.
- */
+
 import { Dumbbell } from 'lucide-react';
 
 function BrandMark() {
@@ -12,7 +9,7 @@ function BrandMark() {
       </span>
       <span className="leading-tight">
         <span className="block font-mono text-[13px] font-semibold uppercase tracking-[0.12em] text-text-high">
-          Gym OS
+          XS Gym
         </span>
         <span className="block text-xs text-text-muted">Operations console</span>
       </span>
