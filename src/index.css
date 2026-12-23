@@ -1,0 +1,78 @@
+@import 'tailwindcss';
+
+/*
+ * Kinetic Obsidian design tokens — single source of truth for color, type,
+ * and shape. Values follow the project palette reference; border tokens are
+ * mapped to `line-*` utilities for readable class names (e.g. border-line-default).
+ */
+@theme {
+  /* Brand */
+  --color-primary: #d4ff00;
+  --color-primary-hover: #bce600;
+  --color-primary-dim: rgba(212, 255, 0, 0.12);
+  --color-on-primary: #0b0e13;
+
+  /* Surfaces */
+  --color-surface-ground: #0b0e13;
+  --color-surface-base: #111319;
+  --color-surface-card-low: #191c21;
+  --color-surface-card-mid: #20232a;
+  --color-surface-card-high: #2b2e36;
+  --color-surface-bright: #36393f;
+
+  /* Borders */
+  --color-line-subtle: #1e222a;
+  --color-line-default: #2d323c;
+  --color-line-strong: #3f4552;
+  --color-line-accent: rgba(212, 255, 0, 0.4);
+
+  /* Text */
+  --color-text-high: #ffffff;
+  --color-text-default: #e1e4ec;
+  --color-text-muted: #949aa8;
+  --color-text-faint: #5c6270;
+
+  /* Semantic status */
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --color-info: #38bdf8;
+  --color-neutral: #94a3b8;
+
+  /* Type system */
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+}
+
+/* Base application defaults applied once, not per page. */
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-surface-base font-sans text-sm text-text-default antialiased;
+  }
+
+  ::selection {
+    background-color: var(--color-primary-dim);
+    color: var(--color-text-high);
+  }
+
+  /* One consistent, high-contrast keyboard focus treatment for all controls. */
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Honor the user's reduced-motion preference; essential loaders may still run. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
